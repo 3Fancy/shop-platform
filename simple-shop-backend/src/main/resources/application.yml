@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: sqlite
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.simple.shop.domain.entity
+  type-handlers-package: com.simple.shop.repository.typehandler
+
+shop:
+  auth:
+    token-secret: ${SHOP_TOKEN_SECRET:simple-shop-local-secret-2026}
+    token-expire-seconds: 7200

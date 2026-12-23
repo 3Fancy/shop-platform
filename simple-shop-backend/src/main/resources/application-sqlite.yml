@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./simple-shop.db
+    username:
+    password:
+  sql:
+    init:
+      platform: sqlite
